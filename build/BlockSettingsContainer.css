@@ -1,0 +1,98 @@
+._1-y8TYHKt-T2q7BLJ-dpNT {
+	position: relative;
+	padding: 8px 0;
+	background-color: var(--wp-admin-theme-color);
+	color: white;
+	text-transform: uppercase;
+	text-align: center;
+}
+.OB7vDC0OWykgcfEyv7iDF {
+	background-color: #222;
+}
+.OB7vDC0OWykgcfEyv7iDF ._1o_d7k9-inh3U8jkHywOb3 {
+	position: absolute;
+	top: 50%;
+	right: 2px;
+	transform: translateY(-50%);
+	display: flex;
+	padding: 2px;
+	cursor: pointer;
+}
+.OB7vDC0OWykgcfEyv7iDF .Hej6bmUqjvPH0tjVEf1dx {
+	position: absolute;
+	display: flex;
+	flex-wrap: wrap;
+	top: 100%;
+	left: 0;
+	width: 90%;
+	min-width: 300px;
+    border-radius: 16px;
+    padding: 16px 32px;
+	z-index: 101;
+	box-shadow: 0 0 4px 0 #2344, 12px 12px 1px 0 #2348;
+	overflow: hidden;
+	visibility: hidden;
+	opacity: 0;
+	pointer-events: none;
+	transform: translateY( -10% );
+	transition: opacity ease var(--transition-time),
+				transform ease var(--transition-time);
+	will-change: opacity;
+}
+.OB7vDC0OWykgcfEyv7iDF.rG6UnM-brKf8NEgdbkyru .Hej6bmUqjvPH0tjVEf1dx,
+._3hkR3SdA7nj3SOsGIW_9Ib ._1LR8AouZ_2-aaVK6GbzRlt[data-initial="true"] .Hej6bmUqjvPH0tjVEf1dx {
+	visibility: visible;
+	opacity: 1;
+	pointer-events: all;
+	transform: translateY( 0% );
+}
+.OB7vDC0OWykgcfEyv7iDF .Hej6bmUqjvPH0tjVEf1dx:before {
+	content: "";
+	position: absolute;
+	display: block;
+	top: 0; right: 0; bottom: 0; left: 0;
+	width: 100%;
+	height: 100%;
+	background: white;
+	opacity: .94;
+	z-index: -1;
+}
+.OB7vDC0OWykgcfEyv7iDF .Hej6bmUqjvPH0tjVEf1dx header {
+	position: relative;
+	display: flex;
+	justify-content: center;
+	align-items: center;
+	width: 100%;
+	padding: 8px;
+}
+.OB7vDC0OWykgcfEyv7iDF .Hej6bmUqjvPH0tjVEf1dx header:before {
+	content: "";
+	position: absolute;
+	display: block;
+	top: 50%; right: 0; left: 0;
+	transform: translateY( -50% );
+	width: 100%;
+	height: 2px;
+	background: #222;
+	z-index: -1;
+}
+.OB7vDC0OWykgcfEyv7iDF .Hej6bmUqjvPH0tjVEf1dx header h2 {
+    margin: 0;
+	color: #222;
+    line-height: 1;
+    text-transform: uppercase;
+    /* filter: drop-shadow(2px 0 0 white) 
+			drop-shadow(-2px 0 0 white)
+			drop-shadow(0 2px 0 white)
+			drop-shadow(0 -2px 0 white)
+			drop-shadow(0 0 1px white); */
+}
+.OB7vDC0OWykgcfEyv7iDF .Hej6bmUqjvPH0tjVEf1dx strong {
+	color: white;
+}
+.OB7vDC0OWykgcfEyv7iDF .Hej6bmUqjvPH0tjVEf1dx .eWDaapBtCVYpARBPGjggV {
+	width: 100%;
+	padding: 8px;
+}
+
+/*# sourceMappingURL=BlockSettingsContainer.css.map*/
