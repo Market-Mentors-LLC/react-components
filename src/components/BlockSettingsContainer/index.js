@@ -12,9 +12,9 @@ export const BlockSettingsContainer = ( props ) => {
 	return (
 		<div className={ styles['block-settings-container'] } 
 			data-interactable-active={ active } >
-			<button className="block-settings-control" 
+			<button className={ styles['block-settings-control'] } 
 				onClick={ onClick } >{ <Icon color={ '#222' } /> }</button>
-			<div className="block-settings" >
+			<div className={ styles['block-settings'] } >
 				<header><h2>Block Settings</h2></header>
 				{ children }
 			</div>
