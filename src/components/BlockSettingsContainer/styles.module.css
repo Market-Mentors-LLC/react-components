@@ -39,8 +39,7 @@
 				transform ease var(--transition-time);
 	will-change: opacity;
 }
-.block-settings-container.interactable-active .block-settings,
-.block-editor .wp-block-market-mentors-link-card[data-initial="true"] .block-settings {
+.block-settings-container[data-interactable-active="true"] .block-settings {
 	visibility: visible;
 	opacity: 1;
 	pointer-events: all;
