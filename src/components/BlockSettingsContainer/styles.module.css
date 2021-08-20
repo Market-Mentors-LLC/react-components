@@ -9,7 +9,7 @@
 .block-settings-container {
 	background-color: #222;
 }
-.block-settings-container .block-settings-control {
+.block-settings-control {
 	position: absolute;
 	top: 50%;
 	right: 2px;
@@ -18,7 +18,7 @@
 	padding: 2px;
 	cursor: pointer;
 }
-.block-settings-container .block-settings {
+.block-settings {
 	position: absolute;
 	display: flex;
 	flex-wrap: wrap;
@@ -45,7 +45,7 @@
 	pointer-events: all;
 	transform: translateY( 0% );
 }
-.block-settings-container .block-settings:before {
+.block-settings:before {
 	content: "";
 	position: absolute;
 	display: block;
@@ -56,7 +56,7 @@
 	opacity: .94;
 	z-index: -1;
 }
-.block-settings-container .block-settings header {
+.block-settings header {
 	position: relative;
 	display: flex;
 	justify-content: center;
@@ -64,7 +64,7 @@
 	width: 100%;
 	padding: 8px;
 }
-.block-settings-container .block-settings header:before {
+.block-settings header:before {
 	content: "";
 	position: absolute;
 	display: block;
@@ -75,7 +75,7 @@
 	background: #222;
 	z-index: -1;
 }
-.block-settings-container .block-settings header h2 {
+.block-settings header h2 {
     margin: 0;
 	color: #222;
     line-height: 1;
@@ -86,10 +86,10 @@
 			drop-shadow(0 -2px 0 white)
 			drop-shadow(0 0 1px white); */
 }
-.block-settings-container .block-settings strong {
+.block-settings strong {
 	color: white;
 }
-.block-settings-container .block-settings .column {
+.block-settings .column {
 	width: 100%;
 	padding: 8px;
 }
