@@ -7,15 +7,22 @@
 	text-align: center;
 }
 .block-settings-container {
-	background-color: #222;
+	position: absolute;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    left: 0;
+	border-radius: 16px;
 }
 .block-settings-control {
 	position: absolute;
-	top: 50%;
-	right: 2px;
-	transform: translateY(-50%);
+	top: 0;
+	right: 0;
+	bottom: 0;
 	display: flex;
+	border-radius: 16px;
 	padding: 2px;
+	background-color: var(--wp-admin-theme-color-darker-10);
 	cursor: pointer;
 }
 .block-settings {
@@ -38,6 +45,9 @@
 	transition: opacity ease var(--transition-time),
 				transform ease var(--transition-time);
 	will-change: opacity;
+}
+.block-settings-container[data-interactable-active="true"] .block-settings-control {
+	background-color: var(--wp-admin-theme-color-darker-20);
 }
 .block-settings-container[data-interactable-active="true"] .block-settings {
 	visibility: visible;
