@@ -1,0 +1,11 @@
+.editor-block-header {
+    position: relative;
+	padding: 8px 0;
+	background-color: var(--wp-admin-theme-color);
+	color: white;
+	text-transform: uppercase;
+	text-align: center;
+}
+.block-editor .wp-block-market-mentors-page-section > .editor-block-content {
+	padding: 8px;
+}

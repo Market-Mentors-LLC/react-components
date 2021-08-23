@@ -2,8 +2,6 @@ import React from 'react';
 import styles from './styles.module.css';
 import { Icons8Settings as Icon } from '../Icon/index.js';
 
-console.log( styles );
-
 export const BlockSettingsContainer = ( props ) => {
 	const {
 		active,

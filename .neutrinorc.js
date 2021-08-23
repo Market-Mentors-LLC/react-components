@@ -16,7 +16,11 @@ module.exports = {
       .use('@svgr/webpack')
       .loader(require.resolve('@svgr/webpack'))
       .options({ svgoConfig: { plugins: { removeViewBox: false } } }), // allow resizing SVGs (default options strip viewBox for some strange reason)
-    reactComponents(),
+    reactComponents({
+      devtool: {
+        production: 'none',
+      },
+    }),
     jest(),
   ],
 };
