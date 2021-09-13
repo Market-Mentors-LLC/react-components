@@ -12,7 +12,7 @@ export const ToggleControl = ( props ) => {
 
     const onCheckedChange = () => {
         setstate( !state );
-        onChange( state );
+        onChange( !state );
     };
 
     return <div className={styles.toggleControl} >
