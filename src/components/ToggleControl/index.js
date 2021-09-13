@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState } from 'react';
 import styles from './styles.module.css';
 
 export const ToggleControl = ( props ) => {
@@ -12,11 +12,8 @@ export const ToggleControl = ( props ) => {
 
     const onCheckedChange = () => {
         setstate( !state );
-    };
-
-    useEffect( () => {
         onChange( state );
-    } );
+    };
 
     return <div className={styles.toggleControl} >
         <div className={styles.slideBox}>
