@@ -1,11 +1,12 @@
 ._3oNG69aCSVyYqJZxhau97_ {
     position: relative;
 	padding: 8px 0;
-	background-color: var(--wp-admin-theme-color);
+	background-color: cornflowerblue;
+	/* background-color: var(--wp-admin-theme-color); */
 	color: white;
 	text-transform: uppercase;
 	text-align: center;
 }
-._1xtENy3QDXBQrtdIqrAvnY ._1SPvZ_9fKYu-ks2lB25oJT > ._34ZhY9Maa1HT_GZoPwiWeX {
-	padding: 8px;
+._34ZhY9Maa1HT_GZoPwiWeX {
+	border: 1px solid cornflowerblue;
 }
