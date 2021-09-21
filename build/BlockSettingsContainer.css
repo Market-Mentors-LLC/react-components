@@ -8,15 +8,16 @@
 }
 ._1o_d7k9-inh3U8jkHywOb3 {
   position: absolute;
-  top: 0;
-  right: 0;
+  top: 50%;
+  right: 4px;
   display: flex;
   border: none;
   border-radius: 16px;
-  padding: 2px;
+  padding: 4px;
   background-color: #ddd;
   outline: none;
   cursor: pointer;
+  transform: translate(0, -50%);
 }
 .Hej6bmUqjvPH0tjVEf1dx {
   position: absolute;

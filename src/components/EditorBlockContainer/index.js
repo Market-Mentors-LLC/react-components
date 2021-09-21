@@ -8,10 +8,13 @@ export const EditorBlockContainer = ( props ) => {
         blockSettings,
         children
     } = props;
-    return <div { ...blockProps } >
-        <div className={ styles['editor-block-header'] } ><strong>{ blockName }</strong>{ blockSettings }</div>
-        <div className={ styles['editor-block-content'] }>
-            { children }
+    return <div {...blockProps} >
+        <div className={styles['editor-block-header']} >
+            <strong>{blockName}</strong>
+            {blockSettings}
+        </div>
+        <div className={styles['editor-block-content']}>
+            {children}
         </div>
     </div>;
 };
