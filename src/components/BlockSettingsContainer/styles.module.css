@@ -24,11 +24,12 @@
   display: flex;
   flex-wrap: wrap;
   top: 100%;
-  left: 0;
-  width: 90%;
-  min-width: 300px;
+  left: 50%;
+  width: 100%;
+  min-width: 50vw;
+  transform: translate3D(-50%, 0, 0);
   border-radius: 8px;
-  padding: 16px 32px;
+  padding: 16px 8px;
   z-index: 101;
   box-shadow: 0 0 4px 0 #2344, 12px 12px 1px 0 #2348;
   overflow: hidden;
