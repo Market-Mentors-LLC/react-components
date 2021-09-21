@@ -10,12 +10,12 @@
   position: absolute;
   top: 0;
   right: 0;
-  bottom: 0;
   display: flex;
+  border: none;
   border-radius: 16px;
   padding: 2px;
-  background-color: dodgerblue;
-  background-color: var(--wp-admin-theme-color-darker-10);
+  background-color: #ddd;
+  outline: none;
   cursor: pointer;
 }
 .Hej6bmUqjvPH0tjVEf1dx {
@@ -32,8 +32,6 @@
   box-shadow: 0 0 4px 0 #2344, 12px 12px 1px 0 #2348;
   overflow: hidden;
   transition: opacity ease 250ms, transform ease 250ms;
-  /* transition: opacity ease var(--transition-time),
-				transform ease var(--transition-time); */
   will-change: opacity;
 }
 .OB7vDC0OWykgcfEyv7iDF[data-interactable-active="true"]
