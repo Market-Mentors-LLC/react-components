@@ -2,8 +2,10 @@
   position: relative;
   padding: 8px 0;
   background-color: var(--wp-admin-theme-color);
+  color: #222;
 }
-.editor-block-header strong {
+.editor-block-header > strong {
+  display: block;
   color: white;
   text-transform: uppercase;
   text-align: center;

@@ -2,8 +2,10 @@
   position: relative;
   padding: 8px 0;
   background-color: var(--wp-admin-theme-color);
+  color: #222;
 }
-._3oNG69aCSVyYqJZxhau97_ strong {
+._3oNG69aCSVyYqJZxhau97_ > strong {
+  display: block;
   color: white;
   text-transform: uppercase;
   text-align: center;
