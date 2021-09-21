@@ -24,12 +24,32 @@ const EditorBlock = ( props ) => {
         />
     </BlockSettingsContainer>;
 
-    return <main>
-        <EditorBlockContainer blockName={'TEST'} blockSettings={blockSettings} >
-            <div>TESTTESTTEST!DIVTEST</div>
-            <Icons.Icons8CloudLightning color={'#11d'} />
-        </EditorBlockContainer>
-    </main>;
+    return <EditorBlockContainer blockName={'TEST'} blockSettings={blockSettings} >
+        <div>TESTTESTTEST!DIVTEST</div>
+        <Icons.Icons8CloudLightning color={'#11d'} />
+    </EditorBlockContainer>;
+};
+
+const EditorBlock2 = ( props ) => {
+    const { children } = props;
+    const [active, setActive] = useState( false );
+    const toggleSettings = () => {
+        setActive( !active );
+    };
+
+    const blockSettings = <BlockSettingsContainer onClick={toggleSettings} active={active} >
+        <div>TEST!</div>
+        <ToggleControl
+            tag={'test2'}
+            initialState={true}
+            onChange={( x ) => { console.log( x ); }}
+        />
+    </BlockSettingsContainer>;
+
+    return <EditorBlockContainer blockName={'TEST'} blockSettings={blockSettings} >
+        <div>TESTTESTTEST!DIVTEST</div>
+        <Icons.Icons8CloudLightning color={'#11d'} />
+    </EditorBlockContainer>;
 };
 
 class Main extends React.Component {
@@ -46,4 +66,5 @@ class Main extends React.Component {
 
 render( <Main>
     <EditorBlock />
+    <EditorBlock2 />
 </Main>, document.getElementById( 'root' ) );
