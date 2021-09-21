@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import styles from './styles.module.css';
+import _uniqueId from 'lodash/uniqueId';
 
 export const ToggleControl = ( props ) => {
     const {
@@ -15,16 +16,19 @@ export const ToggleControl = ( props ) => {
         onChange( !state );
     };
 
+    const [id] = useState( _uniqueId( 'toggle-' ) );
+
     return <div className={styles.toggleControl} >
         <div className={styles.slideBox}>
             <input
                 type="checkbox"
-                id={tag} name={tag}
+                id={id}
+                name={tag}
                 value={tag}
                 checked={state}
                 onChange={onCheckedChange}
             />
-            <label htmlFor={tag}></label>
+            <label htmlFor={id}></label>
         </div>
         <span className="control-label">{tag}</span>
     </div>;
