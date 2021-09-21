@@ -24,10 +24,9 @@
   display: flex;
   flex-wrap: wrap;
   top: 100%;
-  left: 50%;
+  left: 0;
   width: 100%;
   min-width: 50vw;
-  transform: translate3D(-50%, 0, 0);
   border-radius: 8px;
   padding: 16px 8px;
   z-index: 101;
