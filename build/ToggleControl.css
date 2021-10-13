@@ -1,8 +1,12 @@
 ._295MZbS0ja3LHBL_61aD0g {
-  --color-on: hsl(198deg, 100%, 44%);
+  /* --color-on: hsl(198deg, 100%, 44%);
   --color-on-hover: hsl(198deg, 100%, 50%);
   --color-off: hsl(198deg, 25%, 25%);
-  --color-off-hover: hsl(198deg, 25%, 40%);
+  --color-off-hover: hsl(198deg, 25%, 40%); */
+  --color-on: hsl(246, 69%, 60%);
+  --color-on-hover: hsl(246, 90%, 69%);
+  --color-off: hsl(249, 10%, 30%);
+  --color-off-hover: hsl(249, 25%, 40%);
   display: inline-flex;
   align-items: center;
   margin-right: 18px;
@@ -10,7 +14,7 @@
 ._295MZbS0ja3LHBL_61aD0g ._2xQ-wttaLxds84tMyjBDnf {
   width: 38px;
   height: 18px;
-  background: #ddd;
+  /*   background: #ddd; */
   margin: 0 6px 0 0;
   position: relative;
   border-radius: 50px;
@@ -39,6 +43,9 @@
   background: transparent;
   border-radius: 50px;
   transition: all 200ms ease-out;
+}
+._295MZbS0ja3LHBL_61aD0g ._2xQ-wttaLxds84tMyjBDnf input[type="checkbox"]:checked + label {
+  background: hsl(246, 50%, 75%);
 }
 ._295MZbS0ja3LHBL_61aD0g ._2xQ-wttaLxds84tMyjBDnf label:after {
   content: "";
@@ -72,6 +79,6 @@
   transform: translateX(calc(100% + 4px));
 }
 ._295MZbS0ja3LHBL_61aD0g ._1DOcqnEu0Gzxqi_Ce6s9sc {
-  opacity: 0.65;
+  /* opacity: 0.65; */
 }
 

@@ -6,6 +6,8 @@ import * as Icons from './components/Icon/index.js';
 import { ToggleControl } from './components/ToggleControl';
 import { useState } from 'react';
 
+import { MMLogo } from './../build/MMLogo';
+
 
 
 const EditorBlock = ( props ) => {
@@ -67,4 +69,5 @@ class Main extends React.Component {
 render( <Main>
     <EditorBlock />
     <EditorBlock2 />
+    <MMLogo />
 </Main>, document.getElementById( 'root' ) );
