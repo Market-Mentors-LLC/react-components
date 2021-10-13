@@ -16,7 +16,7 @@ export const ToggleControl = ( props ) => {
         onChange( !state );
     };
 
-    const [id] = useState( _uniqueId( 'toggle-' ) );
+    const [id] = useState( _uniqueId( `${tag}-toggle-` ) );
 
     return <div className={styles.toggleControl} >
         <div className={styles.slideBox}>
