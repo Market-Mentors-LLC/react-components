@@ -1,7 +1,7 @@
 import React from 'react';
 import styles from './styles.module.css';
 import { Icons8Settings as Icon } from '../Icon/index.js';
-import { motion } from 'framer-motion';
+import { motion, useDragControls } from 'framer-motion';
 
 export const BlockSettingsContainer = ( props ) => {
 	const {
@@ -9,6 +9,8 @@ export const BlockSettingsContainer = ( props ) => {
 		onClick,
 		children
 	} = props;
+
+	const dragControls = useDragControls();
 
 	return (
 		<div
@@ -19,6 +21,8 @@ export const BlockSettingsContainer = ( props ) => {
 			}</button>
 			<motion.div
 				drag={true}
+				dragControls={dragControls}
+				dragListener={false}
 				animate={active ? 'open' : 'closed'}
 				variants={{
 					open: {
@@ -37,7 +41,13 @@ export const BlockSettingsContainer = ( props ) => {
 					ease: "easeInOut"
 				}}
 				className={styles['block-settings']} >
-				<header><h2>Block Settings</h2></header>
+				<header
+					onPointerDown={( e ) => {
+						dragControls.start( e );
+					}}
+				>
+					<h2>Block Settings</h2>
+				</header>
 				{children}
 			</motion.div>
 		</div>
