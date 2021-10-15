@@ -12,44 +12,81 @@ export const BlockSettingsContainer = ( props ) => {
 
 	const dragControls = useDragControls();
 
-	return (
-		<div
-			className={styles['block-settings-container']}
-			data-interactable-active={active} >
-			<button className={styles['block-settings-control']} onClick={onClick} >{
-				<Icon color={'#222'} />
-			}</button>
+	return <div
+		className={styles['block-settings-container']}
+		data-interactable-active={active}
+	>
+		<motion.button
+			className={styles['block-settings-control']}
+			onClick={onClick}
+			animate={active ? 'open' : 'closed'}
+			variants={{
+				open: {
+					backgroundColor: 'var(--mm-purple)',
+					fill: '#777',
+				},
+				closed: {
+					backgroundColor: '#ddd',
+					fill: '#333',
+				}
+			}}
+			transition={{
+				duration: .2,
+				ease: "easeInOut"
+			}}
+		>
 			<motion.div
-				drag={true}
-				dragControls={dragControls}
-				dragListener={false}
+				className={styles['icon-animation']}
 				animate={active ? 'open' : 'closed'}
 				variants={{
 					open: {
-						pointerEvents: 'all',
-						opacity: 1,
-						y: 0
+						transform: 'rotate3d(0,0,1,45deg)'
 					},
 					closed: {
-						pointerEvents: 'none',
-						opacity: 0,
-						y: 32
+						transform: 'rotate3d(0,0,1,1deg)'
 					}
 				}}
 				transition={{
 					duration: .2,
 					ease: "easeInOut"
 				}}
-				className={styles['block-settings']} >
-				<header
-					onPointerDown={( e ) => {
-						dragControls.start( e );
-					}}
-				>
-					<h2>Block Settings</h2>
-				</header>
-				{children}
+			>
+				<Icon />
 			</motion.div>
-		</div>
-	);
+		</motion.button>
+		<motion.div
+			drag={true}
+			dragControls={dragControls}
+			dragListener={false}
+			animate={active ? 'open' : 'closed'}
+			variants={{
+				open: {
+					pointerEvents: 'all',
+					opacity: 1,
+					x: 0,
+					y: 4
+				},
+				closed: {
+					pointerEvents: 'none',
+					opacity: 0,
+					x: 1,
+					y: 32
+				}
+			}}
+			transition={{
+				duration: .2,
+				ease: "easeInOut"
+			}}
+			className={styles['block-settings']}
+		>
+			<header
+				onPointerDown={( e ) => {
+					dragControls.start( e );
+				}}
+			>
+				<h2>Block Settings</h2>
+			</header>
+			{children}
+		</motion.div>
+	</div>;
 };

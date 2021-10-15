@@ -11,7 +11,7 @@ export const EditorBlockContainer = ( props ) => {
     } = props;
     return <div {...blockProps} >
         <div className={styles['editor-block-header']} >
-            <MMLogo />
+            <MMLogo width={'24px'} />
             <strong>{blockName}</strong>
             {blockSettings}
         </div>

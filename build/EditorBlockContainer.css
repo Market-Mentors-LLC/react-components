@@ -6,8 +6,9 @@
   position: relative;
   display: flex;
   align-items: center;
-  padding: 8px 8px;
-  background: linear-gradient(90deg, var(--mm-purple), var(--mm-violet));
+  border-radius: 8px;
+  padding: 8px;
+  background: linear-gradient(210deg, var(--mm-violet), var(--mm-purple));
   color: #222;
 }
 ._3oNG69aCSVyYqJZxhau97_ > strong {
@@ -19,5 +20,7 @@
 }
 ._34ZhY9Maa1HT_GZoPwiWeX {
   border: 1px solid var(--mm-purple);
+  border-radius: 8px;
+  padding: 2px;
 }
 
