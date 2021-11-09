@@ -1,6 +1,6 @@
 import React from 'react';
 import styles from './styles.module.css';
-import { MMLogo } from './../../../build/MMLogo.js';
+import { MMLogo } from '../../../build/MMLogo.js';
 
 export const EditorBlockContainer = ( props ) => {
     const {

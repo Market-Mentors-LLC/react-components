@@ -1,6 +1,6 @@
 import React from 'react';
 import styles from './styles.module.css';
-import { Icons8Settings as Icon } from '../Icon/index.js';
+import { Icons8Settings as Icon } from '../Icon/index.jsx';
 import { motion, useDragControls } from 'framer-motion';
 
 export const BlockSettingsContainer = ( props ) => {
