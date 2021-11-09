@@ -1,5 +1,5 @@
 import React from 'react';
-import Icon from './Icon';
+import Icon from './Icon.jsx';
 
 export const Icons8AddBookmark = props => <Icon {...props} name="icons8-add-bookmark" />;
 export const Icons8Autumn = props => <Icon {...props} name="icons8-autumn" />;
