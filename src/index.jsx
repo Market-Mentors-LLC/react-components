@@ -10,10 +10,6 @@ import { MMLogo } from './../build/MMLogo';
 
 import { Clipper } from './components/Clipper/index';
 
-import { Bezier } from 'bezier-js';
-import { Canvas } from './Canvas';
-import { HTMLElementWrapper } from './utils';
-
 import './styles.css';
 
 
@@ -74,17 +70,6 @@ class Main extends React.Component {
     }
 }
 
-let curve = new Bezier( 100, 25, 10, 90, 110, 100, 150, 195 );
-const canvas = new Canvas();
-canvas.handleInteraction( curve ).onupdate = evt => {
-    canvas.reset();
-    canvas.draw( curve );
-};
-canvas.draw( curve );
-
 render( <Main>
     <Clipper />
-    <HTMLElementWrapper
-        dataElement={canvas.getCanvas()}
-    />
 </Main>, document.getElementById( 'root' ) );
