@@ -1,12 +1,20 @@
 import React from 'react';
 import { render } from 'react-dom';
-import { EditorBlockContainer } from './components/EditorBlockContainer/index.js';
-import { BlockSettingsContainer } from './components/BlockSettingsContainer/index.js';
-import * as Icons from './components/Icon/index.js';
+import { EditorBlockContainer } from './components/EditorBlockContainer/index';
+import { BlockSettingsContainer } from './components/BlockSettingsContainer/index';
+import * as Icons from './components/Icon/index';
 import { ToggleControl } from './components/ToggleControl';
 import { useState } from 'react';
 
 import { MMLogo } from './../build/MMLogo';
+
+import { Clipper } from './components/Clipper/index';
+
+import { Bezier } from 'bezier-js';
+import { Canvas } from './Canvas';
+import { HTMLElementWrapper } from './utils';
+
+import './styles.css';
 
 
 
@@ -66,8 +74,17 @@ class Main extends React.Component {
     }
 }
 
+let curve = new Bezier( 100, 25, 10, 90, 110, 100, 150, 195 );
+const canvas = new Canvas();
+canvas.handleInteraction( curve ).onupdate = evt => {
+    canvas.reset();
+    canvas.draw( curve );
+};
+canvas.draw( curve );
+
 render( <Main>
-    <EditorBlock />
-    <EditorBlock2 />
-    <MMLogo />
+    <Clipper />
+    <HTMLElementWrapper
+        dataElement={canvas.getCanvas()}
+    />
 </Main>, document.getElementById( 'root' ) );

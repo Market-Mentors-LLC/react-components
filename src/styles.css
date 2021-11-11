@@ -1,0 +1,18 @@
+* {
+  box-sizing: inherit;
+}
+:root {
+  box-sizing: border-box;
+}
+body {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  margin: 0;
+  background: radial-gradient(
+    circle,
+    hsla(24, 45%, 37%, 1),
+    hsla(0, 0%, 7%, 1)
+  );
+}
