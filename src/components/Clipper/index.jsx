@@ -3,7 +3,9 @@ import {
   useState,
   useLayoutEffect
 } from 'react';
-import { Bezier } from "bezier-js";
+import { Bezier } from 'bezier-js';
+import { Canvas } from '../../Canvas';
+import { HTMLElementWrapper } from '../../utils';
 import styles from './styles.module.scss';
 
 
@@ -11,12 +13,26 @@ export const Clipper = ( props ) => {
   let { } = props;
   const size = 666;
 
-  const [y2, sety2] = useState( 0 );
-  const y1 = .25;
-
   let curve = new Bezier(
+    { x: 0.1 * size, y: .25 * size },
+    { x: .30 * size, y: .15 * size },
+    { x: .70 * size, y: .35 * size },
+    { x: .90 * size, y: .25 * size }
+  );
+  const [points, setPoints] = useState( [...curve.points] );
+  const canvas = new Canvas( size, size );
+  canvas.handleInteraction( curve ).onupdate = evt => {
+    canvas.reset();
+    canvas.draw( curve );
+    setPoints( [...curve.points] );
+  };
+  canvas.draw( curve );
+
+  const [y2, sety2] = useState( 0 );
+
+  let curve1 = new Bezier(
     { x: 0.1, y: .25 },
-    { x: .25, y: y1 },
+    { x: .25, y: .25 },
     { x: .30, y: .25 - .25 * y2 },
     { x: .50, y: .25 }
   );
@@ -40,7 +56,13 @@ export const Clipper = ( props ) => {
     { x: 0.1, y: .75 }
   );
 
-  let p1 = curve.points;
+
+  let p1 = points.map( p => {
+    return {
+      x: 1 / size * p.x,
+      y: 1 / size * p.y
+    };
+  } );
   let p2 = curve2.points;
   let p3 = curve3.points;
   let p4 = curve4.points;
@@ -64,7 +86,6 @@ export const Clipper = ( props ) => {
         d={`
           M ${p1[0].x} ${p1[0].y} 
           C ${p1[1].x} ${p1[1].y}, ${p1[2].x} ${p1[2].y}, ${p1[3].x} ${p1[3].y} 
-          S ${p2[2].x} ${p2[2].y}, ${p2[3].x} ${p2[3].y}
           Q 1 0.25, 1 .5
           Q 1 0.75, 0.9 0.75
           C ${p3[1].x} ${p3[1].y}, ${p3[2].x} ${p3[2].y}, ${p3[3].x} ${p3[3].y} 
@@ -82,6 +103,17 @@ export const Clipper = ( props ) => {
     }}
   >
     {svg}
+    <HTMLElementWrapper
+      style={{
+        position: 'absolute',
+        top: 0,
+        right: 0,
+        bottom: 0,
+        left: 0,
+        zIndex: 10
+      }}
+      dataElement={canvas.getCanvas()}
+    />
     <div
       style={{
         display: 'flex',
@@ -99,7 +131,7 @@ export const Clipper = ( props ) => {
     >
       <span style={{ color: 'white' }}>I can clip anything~!</span>
     </div>
-    <div
+    {/* <div
       style={{
         display: 'grid',
         gridTemplateColumns: '1fr 1fr 1fr',
@@ -120,6 +152,6 @@ export const Clipper = ( props ) => {
         }}
       />
       <span>{y2}</span>
-    </div>
+    </div> */}
   </div>;
 };
