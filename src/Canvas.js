@@ -1,8 +1,8 @@
 export class Canvas {
-    constructor() {
+    constructor( width = 100, height = 100 ) {
         let cvs = this.cvs = document.createElement( "canvas" );
-        cvs.width = 200;
-        cvs.height = 200;
+        cvs.width = width;
+        cvs.height = height;
         this.ctx = cvs.getContext( "2d" );
 
         this.randomColors = [];
@@ -20,7 +20,7 @@ export class Canvas {
 
     reset ( curve, evt ) {
         this.cvs.width = this.cvs.width;
-        this.ctx.strokeStyle = "black";
+        this.ctx.strokeStyle = "white";
         this.ctx.fillStyle = "none";
         if ( evt && curve ) {
             curve.mouse = { x: evt.offsetX, y: evt.offsetY };
@@ -59,20 +59,24 @@ export class Canvas {
     }
 
     drawSkeleton ( curve, offset, nocoords ) {
+        this.ctx.save();
         offset = offset || { x: 0, y: 0 };
         let pts = curve.points;
-        this.ctx.strokeStyle = "lightgrey";
+        this.ctx.strokeStyle = "hsla( 190deg, 69%, 50%, .3 )";
         this.drawLine( pts[0], pts[1], offset );
         if ( pts.length === 3 ) {
             this.drawLine( pts[1], pts[2], offset );
         } else {
             this.drawLine( pts[2], pts[3], offset );
         }
-        this.ctx.strokeStyle = "black";
+        this.ctx.strokeStyle = "hsla( 190deg, 69%, 50%, .3 )";
         if ( !nocoords ) this.drawPoints( pts, offset );
+        this.ctx.restore();
     }
 
     drawCurve ( curve, offset ) {
+        this.ctx.save();
+        this.ctx.strokeStyle = "hsla( 20deg, 69%, 90%, 1 )";
         const ctx = this.ctx;
         offset = offset || { x: 0, y: 0 };
         let ox = offset.x;
@@ -96,6 +100,7 @@ export class Canvas {
         }
         ctx.stroke();
         ctx.closePath();
+        ctx.restore();
     }
 
     drawLine ( p1, p2, offset ) {
@@ -322,7 +327,6 @@ export class Canvas {
             "mouseup",
             ( evt ) => {
                 if ( !moving ) return;
-                // console.log(curve.points.map(function(p) { return p.x+", "+p.y; }).join(", "));
                 moving = false;
                 mp = false;
             }
