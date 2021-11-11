@@ -76,7 +76,7 @@ export class Canvas {
 
     drawCurve ( curve, offset ) {
         this.ctx.save();
-        this.ctx.strokeStyle = "hsla( 20deg, 69%, 90%, 1 )";
+        this.ctx.strokeStyle = "transparent";
         const ctx = this.ctx;
         offset = offset || { x: 0, y: 0 };
         let ox = offset.x;
