@@ -12,6 +12,6 @@ export class HTMLElementWrapper extends React.Component {
     }
 
     render () {
-        return <div />;
+        return <div {...this.props} />;
     }
 }
