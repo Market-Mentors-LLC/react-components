@@ -255,69 +255,82 @@ export class Canvas {
         this.drawCurve( curve );
     }
 
+    updateCursorStyle ( found ) {
+        this.cvs.style.cursor = found ? "pointer" : "default";
+    }
+
     handleInteraction ( curve ) {
         if ( !curve ) return {};
+        const fix = e => e;
+
+        const isOnPoint = ( point, mouse, range = 8 ) => {
+            return (
+                Math.abs( mouse.x - point.x ) < range &&
+                Math.abs( mouse.y - point.y ) < range
+            );
+        };
 
         curve.mouse = false;
 
-        var fix = function ( e ) {
-            return e;
+        if ( !curve.points ) return;
+
+        let moving = false;
+        let mp = false;
+        const o = {
+            x: 0,
+            y: 0
+        };
+        const c = {
+            x: 0,
+            y: 0
+        };
+        const m1 = {
+            x: 0,
+            y: 0
         };
 
-        var lpts = curve.points;
-        var moving = false,
-            mx = 0,
-            my = 0,
-            ox = 0,
-            oy = 0,
-            cx,
-            cy,
-            mp = false;
-
-        var handler = { onupdate: function () { } };
+        let handler = { onupdate: function () { } };
 
         this.cvs.addEventListener(
             "mousedown",
-            ( evt ) => {
-                fix( evt );
-                mx = evt.offsetX;
-                my = evt.offsetY;
-                lpts.forEach( function ( p ) {
-                    if ( Math.abs( mx - p.x ) < 10 && Math.abs( my - p.y ) < 10 ) {
+            evt => {
+                m1.x = evt.offsetX;
+                m1.y = evt.offsetY;
+                for ( const p of curve.points ) {
+                    if ( isOnPoint( p, m1 ) ) {
                         moving = true;
                         mp = p;
-                        cx = p.x;
-                        cy = p.y;
+                        c.x = p.x;
+                        c.y = p.y;
                     }
-                } );
+                }
             }
         );
 
         this.cvs.addEventListener(
             "mousemove",
             ( evt ) => {
-                fix( evt );
+                // Memoize cursor coords.
+                const m2 = {
+                    x: evt.offsetX,
+                    y: evt.offsetY
+                };
 
-                var found = false;
-
-                if ( !lpts ) return;
-                lpts.forEach( function ( p ) {
-                    var mx = evt.offsetX;
-                    var my = evt.offsetY;
-                    if ( Math.abs( mx - p.x ) < 10 && Math.abs( my - p.y ) < 10 ) {
-                        found = found || true;
-                    }
-                } );
-                this.cvs.style.cursor = found ? "pointer" : "default";
+                // Determine if the cursor is on the control point.
+                let onPoint = false;
+                for ( const p of curve.points ) {
+                    if ( isOnPoint( p, m2 ) ) onPoint = true;
+                }
+                this.updateCursorStyle( onPoint );
 
                 if ( !moving ) {
                     return handler.onupdate( evt );
                 }
 
-                ox = evt.offsetX - mx;
-                oy = evt.offsetY - my;
-                mp.x = cx + ox;
-                mp.y = cy + oy;
+                o.x = evt.offsetX - m1.x;
+                o.y = evt.offsetY - m1.y;
+                mp.x = c.x + o.x;
+                mp.y = c.y + o.y;
                 curve.update();
                 handler.onupdate();
             }
@@ -335,7 +348,7 @@ export class Canvas {
         this.cvs.addEventListener(
             "click",
             ( evt ) => {
-                fix( evt );
+                //fix( evt );
                 var mx = evt.offsetX;
                 var my = evt.offsetY;
             }
