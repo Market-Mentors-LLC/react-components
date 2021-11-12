@@ -1,12 +1,11 @@
 import React from 'react';
 import {
-  useState,
-  useLayoutEffect
+  useState
 } from 'react';
 import { Bezier } from 'bezier-js';
 import { Canvas } from '../../Canvas';
 import { HTMLElementWrapper } from '../../utils';
-import styles from './styles.module.scss';
+import './styles.module.scss';
 
 
 export const Clipper = ( props ) => {
