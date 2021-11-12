@@ -67,6 +67,9 @@ export const Clipper = ( props ) => {
   let p3 = curve3.points;
   let p4 = curve4.points;
 
+  /**
+   * @TODO write a function to calc the inner bounding box.
+   */
   //onChangeOffsetY( Math.max( curve.bbox().y.max, curve2.bbox().y.max ) );
 
   const svg = <svg
@@ -131,27 +134,5 @@ export const Clipper = ( props ) => {
     >
       <span style={{ color: 'white' }}>I can clip anything~!</span>
     </div>
-    {/* <div
-      style={{
-        display: 'grid',
-        gridTemplateColumns: '1fr 1fr 1fr',
-        color: 'white'
-      }}
-    >
-      <label htmlFor="y2">Control Point y2</label>
-      <input
-        type="range"
-        id="y2"
-        name="y2"
-        min={-1}
-        max={1}
-        step={.025}
-        value={y2}
-        onChange={( ev ) => {
-          sety2( Number( ev.target.value ) );
-        }}
-      />
-      <span>{y2}</span>
-    </div> */}
   </div>;
 };
