@@ -18,6 +18,13 @@ export class Canvas {
         return this.cvs;
     }
 
+    getDimensions () {
+        return {
+            x: this.cvs.width,
+            y: this.cvs.height
+        };
+    }
+
     reset ( curve, evt ) {
         this.cvs.width = this.cvs.width;
         this.ctx.strokeStyle = "white";
@@ -253,6 +260,33 @@ export class Canvas {
     draw ( curve ) {
         this.drawSkeleton( curve );
         this.drawCurve( curve );
+
+    }
+
+    drawAxisAt ( mx, my ) {
+        const ctx = this.ctx;
+        ctx.save();
+        ctx.lineWidth = .3334;
+        ctx.strokeStyle = "hsla( 350deg, 100%, 50%, 1 )";
+        const x = [{ x: mx, y: 0 }, { x: mx, y: this.cvs.height }];
+        const y = [{ x: 0, y: my }, { x: this.cvs.width, y: my }];
+        this.drawLine( ...x );
+        this.drawLine( ...y );
+        ctx.restore();
+    }
+
+    drawIntersections ( points ) {
+        if ( !points || points.length < 1 ) return;
+        const ctx = this.ctx;
+        ctx.save();
+        for ( const p of points ) {
+            ctx.lineWidth = .5;
+            ctx.strokeStyle = "hsla( 100deg, 100%, 50%, 1 )";
+            this.drawCircle( p, 1 );
+            ctx.lineWidth = .25;
+            this.drawCircle( p, 4 );
+        }
+        ctx.restore();
     }
 
     updateCursorStyle ( found ) {
@@ -332,7 +366,8 @@ export class Canvas {
                 mp.x = c.x + o.x;
                 mp.y = c.y + o.y;
                 curve.update();
-                handler.onupdate();
+                handler.onupdate( evt );
+
             }
         );
 
