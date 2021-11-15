@@ -22,7 +22,49 @@ export const Clipper = ( props ) => {
   const canvas = new Canvas( size, size );
   canvas.handleInteraction( curve ).onupdate = evt => {
     canvas.reset();
-    canvas.draw( curve );
+
+    const m2 = {
+      x: evt.offsetX,
+      y: evt.offsetY
+    };
+
+    const dims = canvas.getDimensions();
+    const lineX = {
+      p1: {
+        x: evt.offsetX,
+        y: 0
+      },
+      p2: {
+        x: evt.offsetX,
+        y: dims.y
+      }
+    };
+    const lineY = {
+      p1: {
+        x: 0,
+        y: evt.offsetY
+      },
+      p2: {
+        x: dims.x,
+        y: evt.offsetY
+      }
+    };
+    let lines = [lineX, lineY];
+    let intersections = lines.reduce( ( ints, l ) => [
+      ...ints,
+      ...curve.lineIntersects( l )
+    ], [] );
+    const splits = intersections.reduce( ( curves, t ) => {
+      let split = curve.split( t );
+      return [...curves, split.left, split.right];
+    }, [] );
+    //intersections = intersections.map( t => curve.split( t ).right.points[0] );
+    //canvas.drawIntersections( intersections );
+    for ( const s of splits ) {
+      canvas.draw( s );
+    }
+    //canvas.draw( curve );
+    canvas.drawAxisAt( m2.x, m2.y );
     setPoints( [...curve.points] );
   };
   canvas.draw( curve );
