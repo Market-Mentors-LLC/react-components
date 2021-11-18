@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import styles from './styles.module.css';
+import { kebabCase } from 'lodash';
 import _uniqueId from 'lodash/uniqueId';
 
 export const ToggleControl = ( props ) => {
@@ -16,7 +17,7 @@ export const ToggleControl = ( props ) => {
         onChange( !state );
     };
 
-    const [id] = useState( _uniqueId( `${tag}-toggle-` ) );
+    const [id] = useState( _uniqueId( `${kebabCase( tag )}-toggle-` ) );
 
     return <div className={styles.toggleControl} >
         <div className={styles.slideBox}>
