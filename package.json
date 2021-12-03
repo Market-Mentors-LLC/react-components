@@ -1,42 +1,37 @@
 {
-  "name": "mm-react-components",
-  "version": "1.0.0",
-  "description": "The Market Mentors internal React component library.",
-  "main": "index.js",
-  "scripts": {
-    "test": "jest",
-    "testw": "jest --watchAll",
-    "start": "webpack-dev-server --mode development --open",
-    "build": "webpack --mode production",
-    "generate-icon": "node scripts/generate-icon-system",
-    "start-web": "npm run generate-icon && npm run start",
-    "build-web": "npm run generate-icon && npm run build",
-    "predeploy": "npm run build-web"
-  },
-  "keywords": [],
-  "author": "",
-  "license": "ISC",
-  "peerDependencies": {
-    "prop-types": "^15",
-    "react": "^16",
-    "react-dom": "^16"
-  },
-  "devDependencies": {
-    "@neutrinojs/jest": "^9.5.0",
-    "@neutrinojs/react-components": "^9.5.0",
-    "@svgr/webpack": "^5.5.0",
-    "jest": "^26.0.0",
-    "neutrino": "^9.5.0",
-    "prop-types": "^15.7.2",
-    "react": "^16.14.0",
-    "react-dom": "^16.14.0",
-    "webpack": "^4.46.0",
-    "webpack-cli": "^3.3.12",
-    "webpack-dev-server": "^3.11.2"
-  },
-  "dependencies": {
-    "bezier-js": "^4.1.1",
-    "framer-motion": "^4.1.17",
-    "lodash": "^4.17.21"
-  }
+    "name": "mm-react-components",
+    "version": "1.0.0",
+    "description": "The Market Mentors internal React component library.",
+    "main": "index.js",
+    "scripts": {
+        "test": "jest",
+        "testw": "jest --watchAll",
+        "start": "webpack-dev-server --mode development --open",
+        "build": "webpack --mode production",
+        "generate-icon": "node scripts/generate-icon-system",
+        "start-web": "npm run generate-icon && npm run start",
+        "build-web": "npm run generate-icon && npm run build",
+        "predeploy": "npm run build-web"
+    },
+    "keywords": [],
+    "author": "",
+    "license": "ISC",
+    "devDependencies": {
+        "@neutrinojs/jest": "^9.5.0",
+        "@neutrinojs/react-components": "^9.5.0",
+        "@svgr/webpack": "^5.5.0",
+        "jest": "^26.0.0",
+        "neutrino": "^9.5.0",
+        "prop-types": "^15.7.2",
+        "react": "^16.14.0",
+        "react-dom": "^16.14.0",
+        "webpack": "^4.46.0",
+        "webpack-cli": "^3.3.12",
+        "webpack-dev-server": "^3.11.2"
+    },
+    "dependencies": {
+        "bezier-js": "^4.1.1",
+        "framer-motion": "^4.1.17",
+        "lodash": "^4.17.21"
+    }
 }
