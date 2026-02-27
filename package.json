@@ -7,7 +7,7 @@
     "test": "jest",
     "testw": "jest --watchAll",
     "start": "webpack-dev-server --mode development --open",
-    "build": "webpack --mode production",
+    "build": "NODE_OPTIONS=--openssl-legacy-provider webpack --mode production",
     "generate-icon": "node scripts/generate-icon-system",
     "start-web": "npm run generate-icon && npm run start",
     "build-web": "npm run generate-icon && npm run build",
