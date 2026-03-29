@@ -30,7 +30,7 @@
     "prop-types": "^15.7.2",
     "react": "^16.14.0",
     "react-dom": "^16.14.0",
-    "webpack": "^4.46.0",
+    "webpack": "^5.105.4",
     "webpack-cli": "^3.3.12",
     "webpack-dev-server": "^3.11.2"
   },
